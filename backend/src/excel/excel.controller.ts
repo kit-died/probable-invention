@@ -8,11 +8,11 @@ export class ExcelController {
   constructor(private readonly excelService: ExcelService) {}
 
   @Get('export')
-  async export(@Query('customerId') customerId: string, @Res() res: Response) {
-    const buffer = await this.excelService.exportToBuffer(customerId || undefined);
+  async export(@Query('month') month: string, @Res() res: Response) {
+    const buffer = await this.excelService.exportToBuffer(month || 'April');
     res.set({
       'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'Content-Disposition': 'attachment; filename="social-media-schedule.xlsx"',
+      'Content-Disposition': `attachment; filename="schedule-${month || 'export'}.xlsx"`,
     });
     res.send(buffer);
   }

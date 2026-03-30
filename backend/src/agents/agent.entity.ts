@@ -1,8 +1,8 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, OneToMany } from 'typeorm';
-import { Post } from '../posts/post.entity';
+import { WeeklyAssignment } from '../schedule/weekly-assignment.entity';
 
 @Entity()
-export class Customer {
+export class Agent {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
@@ -10,13 +10,10 @@ export class Customer {
   name: string;
 
   @Column({ nullable: true })
-  description: string;
+  location: string;
 
-  @Column({ type: 'simple-json', nullable: true })
-  socialAccounts: Array<{ platform: string; handle: string }>;
-
-  @OneToMany(() => Post, (post) => post.customer)
-  posts: Post[];
+  @OneToMany(() => WeeklyAssignment, (a) => a.agent)
+  assignments: WeeklyAssignment[];
 
   @CreateDateColumn()
   createdAt: Date;

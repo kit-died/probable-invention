@@ -4,7 +4,7 @@ import request from 'supertest';
 import { App } from 'supertest/types';
 import { AppModule } from './../src/app.module';
 
-describe('AppController (e2e)', () => {
+describe('App (e2e)', () => {
   let app: INestApplication<App>;
 
   beforeEach(async () => {
@@ -16,10 +16,24 @@ describe('AppController (e2e)', () => {
     await app.init();
   });
 
-  it('/ (GET)', () => {
+  it('/agents (GET) returns array', () => {
     return request(app.getHttpServer())
-      .get('/')
+      .get('/agents')
       .expect(200)
-      .expect('Hello World!');
+      .expect([]);
+  });
+
+  it('/content (GET) returns array', () => {
+    return request(app.getHttpServer())
+      .get('/content')
+      .expect(200)
+      .expect([]);
+  });
+
+  it('/schedule (GET) returns array', () => {
+    return request(app.getHttpServer())
+      .get('/schedule')
+      .expect(200)
+      .expect([]);
   });
 });

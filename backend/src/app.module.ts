@@ -1,7 +1,8 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { CustomersModule } from './customers/customers.module';
-import { PostsModule } from './posts/posts.module';
+import { AgentsModule } from './agents/agents.module';
+import { ContentModule } from './content/content.module';
+import { ScheduleModule } from './schedule/schedule.module';
 import { ExcelModule } from './excel/excel.module';
 
 @Module({
@@ -12,8 +13,9 @@ import { ExcelModule } from './excel/excel.module';
       entities: [__dirname + '/**/*.entity{.ts,.js}'],
       synchronize: true,
     }),
-    CustomersModule,
-    PostsModule,
+    AgentsModule,
+    ContentModule,
+    ScheduleModule,
     ExcelModule,
   ],
 })
