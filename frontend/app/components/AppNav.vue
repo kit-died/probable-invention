@@ -2,9 +2,9 @@
   <nav style="background:var(--primary);color:white;box-shadow:0 2px 4px rgba(0,0,0,0.15);">
     <div class="container" style="display:flex;align-items:center;gap:2rem;height:56px;">
       <NuxtLink to="/" style="font-weight:700;font-size:1.15rem;color:white;">📅 Social Planner</NuxtLink>
-      <NuxtLink to="/" :class="['nav-link', $route.path === '/' && 'active']">Dashboard</NuxtLink>
-      <NuxtLink to="/posts" :class="['nav-link', $route.path.startsWith('/posts') && 'active']">Posts</NuxtLink>
-      <NuxtLink to="/customers" :class="['nav-link', $route.path.startsWith('/customers') && 'active']">Customers</NuxtLink>
+      <NuxtLink to="/" :class="['nav-link', $route.path === '/' && 'active']">Schedule</NuxtLink>
+      <NuxtLink to="/content" :class="['nav-link', $route.path.startsWith('/content') && 'active']">Content Library</NuxtLink>
+      <NuxtLink to="/agents" :class="['nav-link', $route.path.startsWith('/agents') && 'active']">Agents</NuxtLink>
     </div>
   </nav>
 </template>
