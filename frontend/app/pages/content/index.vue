@@ -79,7 +79,7 @@ const form = ref({ name: '', location: '', month: currentMonthName })
 
 async function load() {
   content.value = await get<any[]>(`/content?month=${selectedMonth.value}`)
-  try { usageCounts.value = await get<Record<string, number>>(`/schedule/usage/${selectedMonth.value}`) }
+  try { usageCounts.value = await get<Record<string, number>>(`/schedule/usage?month=${selectedMonth.value}`) }
   catch { usageCounts.value = {} }
 }
 onMounted(load)

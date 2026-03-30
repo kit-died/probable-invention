@@ -185,7 +185,10 @@ export class ExcelService {
 
   async importFromBuffer(buffer: Buffer): Promise<{ agents: number; content: number; assignments: number; errors: string[] }> {
     const workbook = new ExcelJS.Workbook();
-    await workbook.xlsx.load(buffer as unknown as ArrayBuffer);
+    // ExcelJS accepts Node.js Buffer at runtime; the type mismatch is due to Node 22+
+    // changing Buffer to Buffer<ArrayBufferLike> while ExcelJS types expect Buffer<ArrayBuffer>.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await workbook.xlsx.load(buffer as any);
     const sheet = workbook.worksheets[0];
     if (!sheet) throw new BadRequestException('No worksheet found');
 
@@ -273,6 +276,9 @@ export class ExcelService {
     let currentWeekLabel = '';
     let currentWeekDateRange = '';
 
+    // Fetch all agents once to avoid N+1 queries inside the loop
+    const allAgents = await this.agentRepo.find({ order: { name: 'ASC' } });
+
     const rows: any[][] = [];
     sheet.eachRow((row, rowNumber) => {
       if (rowNumber === 1) return;
@@ -293,7 +299,6 @@ export class ExcelService {
       if (!col10.toLowerCase().startsWith('week')) continue;
 
       // Parse agent assignments for this week row
-      const allAgents = await this.agentRepo.find({ order: { name: 'ASC' } });
       for (let ai = 0; ai < agentNames.length; ai++) {
         const agentName = agentNames[ai];
         const agent = allAgents.find(a => a.name === agentName);

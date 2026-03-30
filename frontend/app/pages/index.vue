@@ -261,7 +261,7 @@ async function loadAll() {
   assignments.value = s
   if (c.length > 0) {
     try {
-      usageCounts.value = await get<Record<string, number>>(`/schedule/usage/${selectedMonth.value}`)
+      usageCounts.value = await get<Record<string, number>>(`/schedule/usage?month=${selectedMonth.value}`)
     } catch { usageCounts.value = {} }
   }
 }
