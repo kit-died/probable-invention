@@ -103,13 +103,31 @@ export class ExcelService {
         errors.push(`Invalid status "${p.status}", must be one of: ${validStatuses.join(', ')}`);
         continue;
       }
+      let scheduledAtIso: string | undefined;
+      let postedAtIso: string | undefined;
+      if (p.scheduledAt) {
+        const d = new Date(p.scheduledAt as string);
+        if (isNaN(d.getTime())) {
+          errors.push(`Invalid scheduledAt date "${p.scheduledAt}" for customer "${p.customerName}"`);
+          continue;
+        }
+        scheduledAtIso = d.toISOString();
+      }
+      if (p.postedAt) {
+        const d = new Date(p.postedAt as string);
+        if (isNaN(d.getTime())) {
+          errors.push(`Invalid postedAt date "${p.postedAt}" for customer "${p.customerName}"`);
+          continue;
+        }
+        postedAtIso = d.toISOString();
+      }
       await this.postsService.create({
         customerId: customer.id,
         platform: p.platform as Platform,
         content: p.content,
         status: p.status as PostStatus,
-        scheduledAt: p.scheduledAt ? new Date(p.scheduledAt as string).toISOString() : undefined,
-        postedAt: p.postedAt ? new Date(p.postedAt as string).toISOString() : undefined,
+        scheduledAt: scheduledAtIso,
+        postedAt: postedAtIso,
         notes: p.notes ?? undefined,
       });
       created++;
